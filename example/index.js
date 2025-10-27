@@ -28,6 +28,15 @@ const thirdExample = {
     console.log(`Example 3: new value is ${newValue}`)
   }
 }
+const halfStarExample = {
+  size: 30,
+  count: 5,
+  value: 3.5,
+  half: true,
+  onChange: newValue => {
+    console.log(`Half star value: ${newValue}`)
+  }
+}
 
 render(
   <div>
@@ -41,6 +50,10 @@ render(
     <Stars {...thirdExample} />
     <a href="https://github.com/n49/react-stars">Github</a>&nbsp;|&nbsp;
     <a href="https://www.npmjs.com/package/react-stars">NPM package</a>
+    <div>
+  <h3>Half Stars Test</h3>
+  <Stars {...halfStarExample} />
+</div>
   </div>,
   document.getElementById('root')
 )
