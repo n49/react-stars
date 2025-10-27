@@ -48,17 +48,15 @@ class ReactStars extends Component {
       }
     }
 
-    this.state.config = {
-      count: props.count,
-      size: props.size,
-      char: props.char,
-      // default color of inactive star
-      color1: props.color1,
-      // color of an active star
-      color2: props.color2,
-      half: props.half,
-      edit: props.edit,
-    }
+   this.state.config = {
+  count: props.count || 5,
+  size: props.size || 15,
+  char: props.char || '★',
+  color1: props.color1 || 'gray',
+  color2: props.color2 || '#ffd700',
+  half: props.half !== undefined ? props.half : true,
+  edit: props.edit !== undefined ? props.edit : true,
+}
 
   }
 
@@ -69,24 +67,24 @@ class ReactStars extends Component {
   }
 
   componentWillReceiveProps(props) {
-    this.setState({
-      stars: this.getStars(props.value),
-      value: props.value,
-      halfStar: {
-        at: Math.floor(props.value),
-        hidden: this.state.config.half && props.value % 1 < 0.5
-      },
-      config: Object.assign({}, this.state.config, {
-        count: props.count,
-        size: props.size,
-        char: props.char,
-        color1: props.color1,
-        color2: props.color2,
-        half: props.half,
-        edit: props.edit
-      })
-    })
-  }
+  this.setState({
+    stars: this.getStars(props.value),
+    value: props.value,
+    halfStar: {
+      at: Math.floor(props.value),
+      hidden: props.half && props.value % 1 < 0.5
+    },
+    config: {
+      count: props.count || this.state.config.count,
+      size: props.size || this.state.config.size,
+      char: props.char || this.state.config.char,
+      color1: props.color1 || this.state.config.color1,
+      color2: props.color2 || this.state.config.color2,
+      half: props.half !== undefined ? props.half : this.state.config.half,
+      edit: props.edit !== undefined ? props.edit : this.state.config.edit,
+    }
+  })
+}
 
   isDecimal(value) {
     return value % 1 !== 0
