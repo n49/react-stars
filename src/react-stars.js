@@ -118,7 +118,7 @@ class ReactStars extends Component {
   mouseOver(event) {
     let { config, halfStar } = this.state
     if (!config.edit) return;
-    let index = Number(event.target.getAttribute('data-index'))
+    let index = Number(event.currentTarget.getAttribute('data-index'))
     if (config.half) {
       const isAtHalf = this.moreThanHalf(event, config.size)
       halfStar.hidden = isAtHalf
@@ -133,8 +133,8 @@ class ReactStars extends Component {
   }
 
   moreThanHalf(event, size) {
-    let { target } = event
-    var mouseAt = event.clientX - target.getBoundingClientRect().left
+    let { currentTarget } = event 
+    var mouseAt = event.clientX - currentTarget.getBoundingClientRect().left
     mouseAt = Math.round(Math.abs(mouseAt))
     return mouseAt > size / 2
   }
@@ -154,7 +154,7 @@ class ReactStars extends Component {
   clicked(event) {
     const { config, halfStar } = this.state
     if (!config.edit) return
-    let index = Number(event.target.getAttribute('data-index'))
+    let index = Number(event.currentTarget.getAttribute('data-index'))
     let value
     if (config.half) {
       const isAtHalf = this.moreThanHalf(event, config.size)
